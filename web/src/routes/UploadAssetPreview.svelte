@@ -30,8 +30,9 @@
   };
 
   const handleRetry = async () => {
-    uploadAssetsStore.removeItem(uploadAsset.id);
-    await fileUploadHandler({ files: [uploadAsset.file], albumId: uploadAsset.albumId });
+    const { id, file, albumId, visibility } = uploadAsset;
+    uploadAssetsStore.removeItem(id);
+    await fileUploadHandler({ files: [file], albumId, visibility });
   };
 </script>
 

@@ -91,7 +91,7 @@ export const fileUploadHandler = async ({ files, albumId, visibility }: FileUplo
     const name = file.name.toLowerCase();
     if (extensions.some((extension) => name.endsWith(extension))) {
       const deviceAssetId = getDeviceAssetId(file);
-      uploadAssetsStore.addItem({ id: deviceAssetId, file, albumId });
+      uploadAssetsStore.addItem({ id: deviceAssetId, file, albumId, visibility });
       promises.push(
         uploadExecutionQueue.addTask(() => fileUploader({ deviceAssetId, assetFile: file, albumId, visibility })),
       );

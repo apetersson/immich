@@ -1,5 +1,5 @@
 import { MediaType } from '#lib/constants.ts';
-import type { QueueResponseDto } from '@immich/sdk';
+import type { AssetVisibility, QueueResponseDto } from '@immich/sdk';
 import type { ActionItem } from '@immich/ui';
 import type { DateTime } from 'luxon';
 import type { SvelteSet } from 'svelte/reactivity';
@@ -24,6 +24,7 @@ export type UploadAsset = {
   assetId?: string;
   isTrashed?: boolean;
   albumId?: string;
+  visibility?: AssetVisibility;
   progress?: number;
   state?: UploadState;
   startDate?: number;
